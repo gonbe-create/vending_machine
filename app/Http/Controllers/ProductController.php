@@ -10,12 +10,17 @@ use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
+public function __construct()
+{
+     $this->middleware('auth');
+}
      /**
      * 商品新規登録画面の表示
      * 
      * @return \Illuminate\View\View
      */
-public function create()
+
+     public function create()
 {
      $companies = Company::all();
 
@@ -39,10 +44,10 @@ public function store(ProductRequest $request)
           DB::commit();
      } catch (\Exception $e) {
           DB::rollback();
-          returnback();
+          return back();
      }
 
-     return redirect()->route('products.index');
+     return redirect()->route('products.create');
 }
 /**
  * 商品詳細画面の表示
@@ -84,7 +89,7 @@ public function update(ProductRequest $request, $id)
           return back();
      }
 
-     return redirect()->route('products.show', $id);
+     return redirect()->route('products.edit', $id);
 }
 
 public function index(Request $request)

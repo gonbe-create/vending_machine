@@ -108,7 +108,7 @@
         </div>
 
         <div class="form-group">
-            <label>在庫数</label>
+            <label>在庫数<span class="required">*</span></label>
         <input type="number" name="stock" class="form-control" value="{{ old('stock', $product->stock) }}" required>
         </div>
 
