@@ -95,7 +95,7 @@
     <div class="form-container">
     <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
         @if ($errors->any())
-        <ur style="color: red;">
+        <ul style="color: red;">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach
