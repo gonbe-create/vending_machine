@@ -49,7 +49,7 @@ class Product extends Model
         $product->save();
     }
 
-    public function getList($keyword =null, $companyId = null)
+    public function getList($keyword =null, $companyId = null, $minPrice = null, $maxPrice = null, $minStock = null, $maxStock = null, $sort = 'id', $direction = 'desc')
     {
         $query = self::with('company');
 
@@ -59,13 +59,35 @@ class Product extends Model
         if (!empty($companyId)) {
             $query->where('company_id', $companyId);
         }
+        if ($minPrice !== null && $minPrice !== '') {
+            $query->where('price', '>=', $minPrice);
+        }
+        if ($maxPrice !== null && $maxPrice !== '') {
+            $query->where('price', '<=', $maxPrice);
+        }
+        if ($minStock !== null && $minStock !== '') {
+            $query->where('stock', '>=', $minStock);
+        }
+        if ($maxStock !== null && $maxStock !== '') {
+            $query->where('stock', '<=', $maxStock);
+        }
 
-        return $query->get();
+        $allowedSorts = ['id', 'product_name', 'price', "stock"];
+        if (!in_array($sort, $allowedSorts)) {
+            $sort = 'id';
+        }
+
+    $allowedSorts = ['id', 'product_name', 'price', 'stock'. 'company_id'];
+    if (!in_array($sort, $allowedSorts)) {
+        $sort = 'id';
     }
-
-    public function deleteProduct($id)
-    {
+    $direction = ($direction === 'asc') ? 'asc': 'desc';
+    
+    return $query->orderBy($sort, $direction)->get();
+}
+public function deleteProduct($id)
+{
         $product = self::findOrFail($id);
-        $product->delete();
-    }
+        $product->delete(); 
+}
 }

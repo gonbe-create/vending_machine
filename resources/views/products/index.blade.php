@@ -39,7 +39,7 @@
             <input type="number" name="max_price" id="max_price" class="num-input" placeholder="価格 上限">
             <input type="number" name="min_stock" id="min_stock" class="num-input" placeholder="在庫 下限">
             <span>～</span>
-            <input type="number" name="max_stock" id="max_stock" class="num-input" placeholder="在庫 下限">
+            <input type="number" name="max_stock" id="max_stock" class="num-input" placeholder="在庫 上限">
             <button type="submit" class="btn-search">検索</button>
         </form>
         <a href="{{ route('products.create') }}" class="btn-create">新規登録</a>
@@ -144,7 +144,7 @@
     $('.sortable').on('click', function (){
         const sortKey = $(this).data('sort');
         if (currentSort === sortKey) {
-            curremtDirection = (currentDirection === 'asc') ? 'desc' : 'asc';
+            currentDirection = (currentDirection === 'asc') ? 'desc' : 'asc';
         } else {
             currentSort = sortKey;
             currentDirection = 'asc';
@@ -172,7 +172,7 @@
         alert('削除に失敗しました');
     });
 });
-
+    });
 </script>
 </body>
 </html>
