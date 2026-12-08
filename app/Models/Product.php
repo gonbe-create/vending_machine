@@ -72,7 +72,7 @@ class Product extends Model
             $query->where('stock', '<=', $maxStock);
         }
 
-        $allowedSorts = ['id', 'product_name', 'price', "stock"];
+        $allowedSorts = ['id', 'product_name', 'price', 'stock', 'company_id'];
         if (!in_array($sort, $allowedSorts)) {
             $sort = 'id';
         }
