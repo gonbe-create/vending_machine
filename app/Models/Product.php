@@ -77,7 +77,7 @@ class Product extends Model
             $sort = 'id';
         }
 
-    $allowedSorts = ['id', 'product_name', 'price', 'stock'. 'company_id'];
+    $allowedSorts = ['id', 'product_name', 'price', 'stock', 'company_id'];
     if (!in_array($sort, $allowedSorts)) {
         $sort = 'id';
     }
